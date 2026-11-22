@@ -107,17 +107,17 @@ def zeilen_schur(daten: dict, schluessel: str) -> list:
 
 # ---------------------------------------------------------------------------------------------------------------- Reiter 1
 def verdict_hand_schubfach(h: int, ohne: dict, mit: dict, klauseln: int, zusatz: int, loesungen: int | None = None, loesungen_mit: int | None = None) -> tuple:
-    """Handbeispiel Schubfach: Einheitspropagation auf Stufe 0 ohne und mit Lochvorrang. `ohne`/`mit` = {konflikt: bool, belegt: int, variablen: int}."""
+    """Handbeispiel Schubfach: Unit Propagation auf Stufe 0 ohne und mit Lochvorrang. `ohne`/`mit` = {konflikt: bool, belegt: int, variablen: int}."""
     if mit["konflikt"] and not ohne["konflikt"]:
-        text = (f"Schubfach mit {h + 1} Aufträgen auf {h} Rampen ({klauseln} Klauseln, dazu {zusatz} Klauseln des Lochvorrangs): Ohne die Regel belegt die Einheitspropagation "
+        text = (f"Schubfach mit {h + 1} Aufträgen auf {h} Rampen ({klauseln} Klauseln, dazu {zusatz} Klauseln des Lochvorrangs): Ohne die Regel belegt die Unit Propagation "
                 f"{ohne['belegt']} von {ohne['variablen']} Variablen und findet keinen Widerspruch. Mit der Regel belegt sie {mit['belegt']} von {mit['variablen']} Variablen "
                 f"und endet in der leeren Klausel, ohne dass eine Entscheidung nötig ist.")
         kind = "success"
     elif mit["konflikt"] and ohne["konflikt"]:
-        text = f"Schubfach mit {h + 1} Aufträgen auf {h} Rampen: Die Einheitspropagation findet schon ohne die Regel den Widerspruch."
+        text = f"Schubfach mit {h + 1} Aufträgen auf {h} Rampen: Die Unit Propagation findet schon ohne die Regel den Widerspruch."
         kind = "info"
     else:
-        text = (f"Schubfach mit {h + 1} Aufträgen auf {h} Rampen: Die Einheitspropagation findet auch mit dem Lochvorrang keinen Widerspruch auf Stufe 0 "
+        text = (f"Schubfach mit {h + 1} Aufträgen auf {h} Rampen: Die Unit Propagation findet auch mit dem Lochvorrang keinen Widerspruch auf Stufe 0 "
                 f"({mit['belegt']} von {mit['variablen']} Variablen belegt); der Löser muss entscheiden.")
         kind = "info"
     if loesungen is not None and loesungen_mit is not None:

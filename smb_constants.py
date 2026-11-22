@@ -59,7 +59,7 @@ PRESETS = {
     "Wo es schadet": {"schadet_n": SCHADET_N, "seeds": SCHADET_SEEDS},
 }
 PRESET_HELP = {
-    "Handbeispiel Schubfach": "Reiter „Von Hand“: 3 paarweise unverträgliche Aufträge auf 2 Rampen (unerfüllbar), Einheitspropagation ohne und mit der Regel „Lochvorrang“ (die Voreinstellung der Seite).",
+    "Handbeispiel Schubfach": "Reiter „Von Hand“: 3 paarweise unverträgliche Aufträge auf 2 Rampen (unerfüllbar), Unit Propagation ohne und mit der Regel „Lochvorrang“ (die Voreinstellung der Seite).",
     "Schur 14": "Reiter „Schur“, Teil 1: Zahlen 1 bis 14 auf 3 Mengen ohne a + b = c (a = b erlaubt); unerfüllbar, ohne und mit Wertevorrang, live gerechnet.",
     "Grenze Schur 44": "Reiter „Schur“, Teil 2: 4 Mengen, n = 44 an der Grenze; vorgerechnete Werte (Vormessung, Python-CDCL, nicht live) ohne und mit Wertevorrang.",
     "Wo es schadet": "Reiter „Wo es schadet“: Schur mit 4 Mengen und 43 Zahlen, eine leichte Aufgabe, mit 20 Löser-Zufalls-Seeds ohne und mit Wertevorrang; die Verdikte nennen die Verschlechterung.",

@@ -127,7 +127,7 @@ für jede Vertauschung noch einmal beweisen müssen. Die **Brechung** fügt Klau
 | **Lochvorrang** | Schubfach | „Auftrag $p$ nur in Rampe $l \\ge 1$, wenn ein früherer Auftrag Rampe $l-1$ hat“: $(h-1)(h+1)$ Klauseln | besetzte Rampen sind nach ihrem frühesten Auftrag geordnet |
 | **erste Kante fest** | Färbung | zwei Einheitsklauseln | die Endpunkte der ersten Kante haben die Farben 0 und 1 |
 
-Zur Sprache: Eine Formel besteht aus **Klauseln**, Oder-Verknüpfungen von Aussagen wie $x(p,l)$ („Auftrag $p$ fährt Rampe $l$ an“; $\\neg$ heißt „nicht“). Die **Einheitspropagation** ist der erste Schritt jedes Lösers:
+Zur Sprache: Eine Formel besteht aus **Klauseln**, Oder-Verknüpfungen von Aussagen wie $x(p,l)$ („Auftrag $p$ fährt Rampe $l$ an“; $\\neg$ heißt „nicht“). Die **Unit Propagation** ist der erste Schritt jedes Lösers:
 Hat eine Klausel nur noch eine offene Aussage, muss sie wahr sein; das wird wiederholt, ohne zu raten. Ein **Konflikt** liegt vor, wenn eine Klausel nur noch falsche Aussagen hat.
 
 Die Regeln **erhalten die Erfüllbarkeit** (aus jeder Lösung entsteht durch Umbenennen eine, die die Regel erfüllt, und jede Lösung mit Regel ist eine ohne), **nicht die Menge der Lösungen**:
@@ -173,7 +173,7 @@ tab1, tab2, tab3, tab4 = st.tabs(list(C.REITER_NAMEN))
 
 with tab1:
     st.subheader("🔬 Von Hand: kleine Aufgaben, alles nachzählbar")
-    st.caption("Schubfach: Einheitspropagation ohne und mit der Regel auf Stufe 0, Schritt für Schritt. Schur: alle Lösungen zählen, Bahnen unter den Vertauschungen der Mengen, Vertreter anzeigen. "
+    st.caption("Schubfach: Unit Propagation ohne und mit der Regel auf Stufe 0, Schritt für Schritt. Schur: alle Lösungen zählen, Bahnen unter den Vertauschungen der Mengen, Vertreter anzeigen. "
                "Die Zählung der Lösungen ist exakt (eigene Aufzählung, unabhängig vom CDCL).")
     sub1, sub2 = st.tabs(["Schubfach: Aufträge auf Rampen", "Schur: Zahlen auf drei Mengen"])
     with sub1:
@@ -198,7 +198,7 @@ with tab1:
         st.markdown("**Die Regel in Klauseln** (Lochvorrang: Auftrag p nur in Rampe l ≥ 1, wenn ein früherer Auftrag Rampe l − 1 hat)")
         for i, k in enumerate(zusatz, len(inst.klauseln) + 1):
             st.markdown(f"{i}. {S.klausel_text(k, 'schubfach', h)}")
-        st.markdown("**Einheitspropagation auf Stufe 0**")
+        st.markdown("**Unit Propagation auf Stufe 0**")
         links, rechts = st.columns(2)
         with links:
             st.markdown("*Ohne die Regel*")
@@ -260,7 +260,7 @@ with tab1:
 with tab2:
     st.subheader("🔬 Schubfach wächst: jede Rampe mehr kostet ein Mehrfaches, mit Lochvorrang bleibt es ein Konflikt")
     st.caption("h + 1 paarweise unverträgliche Aufträge auf h Rampen: unerfüllbar. Ohne Regel zählt der Löser für jede weitere Rampe ein Mehrfaches an Konflikten (Faktor in der Meldung unten); "
-               "mit dem Lochvorrang findet die Einheitspropagation den Widerspruch ohne Entscheidung. Ein Lauf je Zeile mit dem Standard-Löser ohne Zufall (Löser-Zufalls-Seed 0).")
+               "mit dem Lochvorrang findet die Unit Propagation den Widerspruch ohne Entscheidung. Ein Lauf je Zeile mit dem Standard-Löser ohne Zufall (Löser-Zufalls-Seed 0).")
     sf_meta = daten["meta"]
     kind, text = E.verdict_schubfach(sf_zeilen, sf_meta["budget_schubfach"], vorgerechnet=True)
     getattr(st, kind)(text)
@@ -412,9 +412,9 @@ st.markdown(
 | **Drei Aufgabenfamilien** (Schubfach h bis 8, Schur mit 3 und 4 Mengen, 3-Färbung mit Grad 5 und n = 60 bis 120) | Die Aussagen gelten für diese Familien und Größen. Zufalls-3-SAT hat typischerweise keine Farbsymmetrie (nicht gemessen), industrielle Formeln und andere Größen sind nicht gemessen. |
 | **Handgeschriebene Regeln für drei Aufgabenarten** | Es gibt keine automatische Symmetrieerkennung (Graphautomorphismen), keine allgemeine lexikographische Ordnung und keine dynamische Brechung während der Suche; wo die Regel nicht zur Symmetrie passt, bricht sie nichts. |
 | **Ein Standardlauf je Zeile** (Schubfach, Schur mit 3 und 4 Mengen, Färbung) | Der Standardlauf ohne Zufall ist ein einzelner Lauf. Der Reiter „Wo es schadet“ zeigt, dass ein einzelner Lauf (6 Konflikte ohne Regel bei n = 43) vom Median über Löser-Zufalls-Seeds weit abweichen kann. |
-| **Schubfach: eigene Messung** | Dass der Lochvorrang das Schubfach durch Einheitspropagation erledigt, ist hier gemessen; eine Literaturquelle dazu wurde nicht gelesen. |
+| **Schubfach: eigene Messung** | Dass der Lochvorrang das Schubfach durch Unit Propagation erledigt, ist hier gemessen; eine Literaturquelle dazu wurde nicht gelesen. |
 | **Zählgrößen statt Sekunden** | Gezählt werden Konflikte, Entscheidungen und Propagationen. Konflikte sind nicht gleich teuer; eine Aussage über die Laufzeit machen die Zahlen nicht. Mit der Regel kommen Klauseln hinzu. |
-| **Ein Löser** (CDCL mit Aktivität, Phasenspeicher, Luby-Neustarts, ohne Löschen) | Andere Einstellungen, andere Löser und Cube-and-Conquer sind nicht gemessen; „schadet“ und „hilft“ gelten für diesen Löser. |
+| **Ein Löser** (CDCL mit Aktivität, Phase Saving, Luby-Neustarts, ohne Löschen) | Andere Einstellungen, andere Löser und Cube-and-Conquer sind nicht gemessen; „schadet“ und „hilft“ gelten für diesen Löser. |
 """
 )
 
@@ -424,11 +424,11 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/symmetrie-brechen-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und eine Gruppe $G$ von Umbenennungen der Variablen, die jede Lösung von $F$ in eine Lösung überführen. Gesucht sind zusätzliche Klauseln $R$, sodass $F \wedge R$ genau dann erfüllbar ist, wenn $F$ erfüllbar ist, und von jeder Bahn nur einen Vertreter zulässt. Gemessen wird der Aufwand in Konflikten, nicht in Sekunden.
+**Lesehilfe.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und eine Gruppe $G$ von Permutationen der Variablen, die jede Lösung von $F$ in eine Lösung überführen. Gesucht sind zusätzliche Klauseln $R$, sodass $F \wedge R$ genau dann erfüllbar ist, wenn $F$ erfüllbar ist, und von jeder Bahn nur einen Vertreter zulässt. Gemessen wird der Aufwand in Konflikten, nicht in Sekunden.
 
 | Symbol | Bedeutung |
 |---|---|
-| $F,\ G$ | die Formel und die Gruppe der Umbenennungen (Symmetrien) |
+| $F,\ G$ | die Formel und die Gruppe der Permutationen (Symmetrien) |
 | $R$ | die zusätzlichen Klauseln der Brechung |
 | $k,\ n,\ h$ | Zahl der Farben, Mengen oder Rampen; Zahl der Zahlen bzw. Knoten; Zahl der Rampen beim Schubfach |
 | $x_{i,c}$ | Zahl bzw. Knoten $i$ hat Farbe $c$ |
@@ -440,7 +440,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Gegeben und gesucht.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und eine Gruppe $G$ von Umbenennungen der Variablen, die jede Lösung von $F$ in eine Lösung von $F$ überführen
+**Gegeben und gesucht.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und eine Gruppe $G$ von Permutationen der Variablen, die jede Lösung von $F$ in eine Lösung von $F$ überführen
 (eine **Symmetrie**). Gesucht ist eine Formel $F' = F \wedge R$, die genauso erfüllbar ist wie $F$ und von jeder Bahn der Gruppe nur einen Vertreter zulässt. Zu jeder der drei Aufgabenarten
 ist $R$ eine Liste zusätzlicher Klauseln.
 
@@ -491,7 +491,7 @@ Beispiel: Schur mit $k = 3$ und $n = 13$ hat $18$ Lösungen, also $18/3! = 3$ Ba
 
 | Annahme | Wert |
 |---|---|
-| Löser | CDCL mit 1-UIP, Aktivität (VSIDS in der MiniSat-Variante, Zerfall 0,95), Phasenspeicher, Luby-Neustarts (Einheit 32), Watched Literals, ohne Löschen |
+| Löser | CDCL mit 1-UIP, Aktivität (VSIDS in der MiniSat-Variante, Zerfall 0,95), Phase Saving, Luby-Neustarts (Einheit 32), Watched Literals, ohne Löschen |
 | Standardlauf | Löser-Zufalls-Seed 0, ohne zufälligen Start der Aktivitäten |
 | Löser-Zufalls-Seeds | zufälliger Start der Aktivitäten aus dem SplitMix64; nur mit diesem Start wirkt der Seed |
 | Budget | Schubfach 100 000, Schur mit 4 Mengen 300 000, Färbung 100 000 Konflikte; ein Abbruch zählt mit dem Budget |

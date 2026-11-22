@@ -173,7 +173,7 @@ def test_verdict_hand_schubfach_drei_faelle():
     ohne, mit = {"konflikt": False, "belegt": 0, "variablen": 6}, {"konflikt": True, "belegt": 6, "variablen": 6}
     kind, text = E.verdict_hand_schubfach(2, ohne, mit, 9, 3, 2, 1)
     assert kind == "success"
-    assert text == ("Schubfach mit 3 Aufträgen auf 2 Rampen (9 Klauseln, dazu 3 Klauseln des Lochvorrangs): Ohne die Regel belegt die Einheitspropagation 0 von 6 Variablen und findet keinen Widerspruch. "
+    assert text == ("Schubfach mit 3 Aufträgen auf 2 Rampen (9 Klauseln, dazu 3 Klauseln des Lochvorrangs): Ohne die Regel belegt die Unit Propagation 0 von 6 Variablen und findet keinen Widerspruch. "
                     "Mit der Regel belegt sie 6 von 6 Variablen und endet in der leeren Klausel, ohne dass eine Entscheidung nötig ist. "
                     "Zum Vergleich die erfüllbare Fassung mit 2 Aufträgen: 2 Lösungen ohne, 1 mit der Regel.")
     kind, text = E.verdict_hand_schubfach(2, mit, mit, 9, 3)

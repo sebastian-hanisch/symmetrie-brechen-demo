@@ -1,6 +1,6 @@
 """Läufe des CDCL ohne und mit Symmetriebrechung und die Messreihen der Reiter.
 
-Der Löser ist die Kopie des Kern-Pakets (`smb_cdcl.py`: 1-UIP, Aktivität, Phasenspeicher, Luby-Neustarts mit Einheit 32, Watched Literals).
+Der Löser ist die Kopie des Kern-Pakets (`smb_cdcl.py`: 1-UIP, Aktivität, Phase Saving, Luby-Neustarts mit Einheit 32, Watched Literals).
 Aufwand wird in Konflikten, Entscheidungen und Propagationen gezählt, nie in Sekunden.
 
 Ein Löser-Zufalls-Seed wirkt nur mit `noise=True` (zufälliger Start der Aktivitäten, SplitMix64); ohne `noise` sind alle Seeds derselbe Lauf. `lauf_seed` rechnet deshalb
@@ -80,7 +80,7 @@ def regel_der_aufgabe(inst: Instanz) -> str:
 
 
 def wurzel(inst: Instanz, regel: str | None = None) -> dict:
-    """Einheitspropagation auf Stufe 0 (eigene Schleife): Konflikt, Zahl belegter Variablen, Schritte."""
+    """Unit Propagation auf Stufe 0 (eigene Schleife): Konflikt, Zahl belegter Variablen, Schritte."""
     aufgabe = inst if regel is None else SY.mit_brechung(inst, regel)
     r = SY.einheitspropagation(aufgabe.n, aufgabe.klauseln)
     return {"konflikt": r["konflikt"], "belegt": len(r["wert"]), "variablen": aufgabe.n, "schritte": r["schritte"], "klauseln": aufgabe.klauseln}
