@@ -117,7 +117,7 @@ Alle Zahlen stammen aus `smb_messung_vorgerechnet.json` (Messung dieses Repos mi
 
 ## Bewusst nicht umgesetzt
 
-- **Allgemeine Symmetrieerkennung** (Graphautomorphismen, Shatter), **dynamische Symmetriebrechung** während der Suche und die **allgemeine lexikographische Ordnung** (Lex-Leader): nur drei handgeschriebene Regeln.
+- **Allgemeine Symmetrieerkennung** (Graphautomorphismen, Shatter), **dynamische Symmetriebrechung** während der Suche und die **allgemeine lexikographische Ordnung** (Lex-Leader): nur drei fest vorgegebene Regeln.
 - **Cube-and-Conquer** und **Beweise der Brechung** (DRAT): Ausblick, nicht Teil dieser Demo.
 - **Zählen von Lösungen bei der Färbung:** die Färbungs-Kodierung hat kein „höchstens eine Farbe“, Lösungen und Bahnen zählen nur bei Schur und Schubfach.
 - **Zufalls-3-SAT:** hat typischerweise keine Farbsymmetrie, deshalb keine Messung dazu.
