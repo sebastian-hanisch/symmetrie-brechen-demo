@@ -105,7 +105,7 @@ Weiter unten: vier Experimente (Reiter), **🚧 Wo die Annahmen enden** und der 
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Manche Aufgaben enthalten **vertauschbare Dinge**: gleiche Rampen, gleiche Farben, gleiche Fächer. Ein Löser, der das nicht weiß, sucht dieselbe Sackgasse in jeder Vertauschung noch einmal. Eine zusätzliche Regel, etwa „eine Rampe erst, wenn die vorige schon benutzt wird“, lässt von jeder Vertauschung nur eine zu. Die Aufgabe bleibt gleich lösbar oder unlösbar, nur die Zahl der Lösungen sinkt.
+Manche Aufgaben enthalten **vertauschbare Dinge**: gleiche Rampen, gleiche Farben, gleiche Fächer. Ein Löser, der das nicht weiß, kann dieselbe Sackgasse in jeder Vertauschung noch einmal suchen. Eine zusätzliche Regel, etwa „eine Rampe erst, wenn die vorige schon benutzt wird“, lässt von jeder Vertauschung nur eine zu. Die Aufgabe bleibt gleich lösbar oder unlösbar, nur die Zahl der Lösungen sinkt.
 
 Die Demo zählt, wie viele **Konflikte** (Sackgassen) der Löser mit und ohne Regel braucht. Beim Schubfach sinken sie auf einen einzigen. Bei leichten Aufgaben kann die Regel im einzelnen Lauf mehr Konflikte kosten; über viele Löser-Zufalls-Seeds ist das nicht belegt. Gezählt werden Konflikte, keine Sekunden, und alles gilt nur für diesen Löser und diese drei Aufgabenarten.
 
@@ -311,7 +311,7 @@ with tab3:
              ["n", "Antwort", "Konflikte ohne", "Konflikte mit Wertevorrang", "mit Regel"])
     st.caption("Bei höchstens 10 Konflikten auf beiden Seiten gilt „etwa gleich“ (1 gegen 2 Konflikte ist kein Befund).")
 
-    st.markdown("**Teil 2: 4 Mengen, vorgerechnet** (S(4) = 44 nach Golomb und Baumert 1965, als zitierter Wert; hier an den drei Aufgaben gemessen)")
+    st.markdown("**Teil 2: 4 Mengen, vorgerechnet** (S(4) = 44 nach Golomb und Baumert 1965, zitiert nach Heule 2017; hier an den drei Aufgaben gemessen)")
     s4m = daten["meta"]
     kind, text = E.verdict_schur(s4_zeilen, 4, s4m["budget_schur4"], vorgerechnet=True)
     getattr(st, kind)(text)
@@ -412,7 +412,7 @@ st.markdown(
 | **Drei Aufgabenfamilien** (Schubfach h bis 8, Schur mit 3 und 4 Mengen, 3-Färbung mit Grad 5 und n = 60 bis 120) | Die Aussagen gelten für diese Familien und Größen. Zufalls-3-SAT hat typischerweise keine Farbsymmetrie (nicht gemessen), industrielle Formeln und andere Größen sind nicht gemessen. |
 | **Handgeschriebene Regeln für drei Aufgabenarten** | Es gibt keine automatische Symmetrieerkennung (Graphautomorphismen), keine allgemeine lexikographische Ordnung und keine dynamische Brechung während der Suche; wo die Regel nicht zur Symmetrie passt, bricht sie nichts. |
 | **Ein Standardlauf je Zeile** (Schubfach, Schur mit 3 und 4 Mengen, Färbung) | Der Standardlauf ohne Zufall ist ein einzelner Lauf. Der Reiter „Wo es schadet“ zeigt, dass ein einzelner Lauf (6 Konflikte ohne Regel bei n = 43) vom Median über Löser-Zufalls-Seeds weit abweichen kann. |
-| **Schubfach: eigene Messung** | Dass der Lochvorrang das Schubfach durch Unit Propagation erledigt, ist hier gemessen; eine Literaturquelle dazu wurde nicht gelesen. |
+| **Schubfach: eigene Messung** | Dass der Lochvorrang das Schubfach durch Unit Propagation erledigt, ist hier gemessen; eine Literaturquelle dazu nennt die Demo nicht. |
 | **Zählgrößen statt Sekunden** | Gezählt werden Konflikte, Entscheidungen und Propagationen. Konflikte sind nicht gleich teuer; eine Aussage über die Laufzeit machen die Zahlen nicht. Mit der Regel kommen Klauseln hinzu. |
 | **Ein Löser** (CDCL mit Aktivität, Phase Saving, Luby-Neustarts, ohne Löschen) | Andere Einstellungen, andere Löser und Cube-and-Conquer sind nicht gemessen; „schadet“ und „hilft“ gelten für diesen Löser. |
 """
@@ -424,11 +424,11 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/symmetrie-brechen-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und eine Gruppe $G$ von Permutationen der Variablen, die jede Lösung von $F$ in eine Lösung überführen. Gesucht sind zusätzliche Klauseln $R$, sodass $F \wedge R$ genau dann erfüllbar ist, wenn $F$ erfüllbar ist, und von jeder Bahn nur einen Vertreter zulässt. Gemessen wird der Aufwand in Konflikten, nicht in Sekunden.
+**Lesehilfe.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und die Gruppe $G$ der Vertauschungen der Farben (Mengen, Rampen); jede davon überführt jede Lösung von $F$ in eine Lösung. Gesucht sind zusätzliche Klauseln $R$, sodass $F \wedge R$ genau dann erfüllbar ist, wenn $F$ erfüllbar ist, und von jeder Bahn unter $G$ nur einen Vertreter zulässt. Andere Symmetrien, etwa Automorphismen des Konfliktgraphen, sucht die Demo nicht. Gemessen wird der Aufwand in Konflikten, nicht in Sekunden.
 
 | Symbol | Bedeutung |
 |---|---|
-| $F,\ G$ | die Formel und die Gruppe der Permutationen (Symmetrien) |
+| $F,\ G$ | die Formel und die Gruppe der Vertauschungen der Farben, Mengen oder Rampen (Symmetrien) |
 | $R$ | die zusätzlichen Klauseln der Brechung |
 | $k,\ n,\ h$ | Zahl der Farben, Mengen oder Rampen; Zahl der Zahlen bzw. Knoten; Zahl der Rampen beim Schubfach |
 | $x_{i,c}$ | Zahl bzw. Knoten $i$ hat Farbe $c$ |
@@ -440,8 +440,8 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Gegeben und gesucht.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und eine Gruppe $G$ von Permutationen der Variablen, die jede Lösung von $F$ in eine Lösung von $F$ überführen
-(eine **Symmetrie**). Gesucht ist eine Formel $F' = F \wedge R$, die genauso erfüllbar ist wie $F$ und von jeder Bahn der Gruppe nur einen Vertreter zulässt. Zu jeder der drei Aufgabenarten
+**Gegeben und gesucht.** Gegeben ist eine Formel $F$ in konjunktiver Normalform und die Gruppe $G$ der Vertauschungen der Farben (Mengen, Rampen); jede davon überführt jede Lösung von $F$ in eine Lösung von $F$
+(eine **Symmetrie**). Gesucht ist eine Formel $F' = F \wedge R$, die genauso erfüllbar ist wie $F$ und von jeder Bahn unter $G$ nur einen Vertreter zulässt. Andere Symmetrien, etwa Automorphismen des Konfliktgraphen, sucht die Demo nicht. Zu jeder der drei Aufgabenarten
 ist $R$ eine Liste zusätzlicher Klauseln.
 
 | Symbol | Bedeutung |
@@ -497,9 +497,9 @@ Beispiel: Schur mit $k = 3$ und $n = 13$ hat $18$ Lösungen, also $18/3! = 3$ Ba
 | Budget | Schubfach 100 000, Schur mit 4 Mengen 300 000, Färbung 100 000 Konflikte; ein Abbruch zählt mit dem Budget |
 | Messgröße | Konflikte bis zur Antwort |
 
-**Literatur.** M. J. H. Heule: Schur Number Five. arXiv 1711.08076, 2017 (Volltext gelesen: die Vertauschung der 5 Farben, 5! = 120, wird durch eine lexikographische Ordnung der Farben gebrochen; der Wertevorrang dieser Demo ist dieselbe Familie; S(3) = 13 und S(4) = 44 werden dort nach Golomb und Baumert 1965 zitiert).
-Crawford u. a. 1996 (nicht gelesen; im Heule-Papier als Quelle der lexikographischen Ordnung der Farben genannt).
-Für das Schubfach mit Symmetriebrechung wurde keine Quelle gelesen: die Aussage dieser Demo ist eine eigene Messung.
+**Literatur.** M. J. H. Heule: Schur Number Five. arXiv 1711.08076, 2017 (arXiv-Fassung gelesen: die Vertauschung der 5 Farben, 5! = 120, wird durch eine lexikographische Ordnung der Farben gebrochen; der Wertevorrang dieser Demo ist dieselbe Familie; S(3) = 13 und S(4) = 44 werden dort nach Golomb und Baumert 1965 zitiert).
+Die lexikographische Ordnung der Farben schreibt Heule Crawford u. a. 1996 zu (zitiert nach Heule).
+Für das Schubfach mit Symmetriebrechung nennt die Demo keine Quelle: die Aussage ist eine eigene Messung.
         """
     )
 
